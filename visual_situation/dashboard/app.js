@@ -36,16 +36,25 @@ function sourceFields() {
   }
 }
 
+function detectorFields() {
+  const enabled = $("detector").value === "ssdlite-person";
+  $("detector-confidence-field").hidden = !enabled;
+  $("detector-confidence").disabled = !enabled;
+}
+
 function setConfig(next) {
   config = next;
   const m = config.model, c = config.capture, picker = $("label-list"), selected = picker.value;
   for (const [id, value] of Object.entries({model:m.id, device:m.device, precision:m.precision, size:m.image_size,
       source:c.kind, monitor:c.monitor, camera:c.camera, "input-fps":c.fps, video:c.video_path || ""})) $(id).value = value;
   $("preview-enabled").checked = config.privacy.preview;
+  $("detector").value = config.detector.kind;
+  $("detector-confidence").value = config.detector.min_confidence ?? .4;
   $("config-json").value = JSON.stringify(config, null, 2);
   picker.replaceChildren(new Option("새 상황", ""), ...config.labels.map(item => new Option(item.label, item.label)));
   picker.value = config.labels.some(item => item.label === selected) ? selected : "";
   sourceFields();
+  detectorFields();
 }
 
 function showPreview(url) {
@@ -177,6 +186,8 @@ form("settings",async () => {
     camera:$("camera").valueAsNumber, fps:$("input-fps").valueAsNumber, video_path:$("video").value || null});
   next.capture.idle_fps = Math.min(next.capture.idle_fps,next.capture.fps);
   next.privacy.preview = $("preview-enabled").checked;
+  next.detector.kind = $("detector").value;
+  if (next.detector.kind === "ssdlite-person") next.detector.min_confidence = $("detector-confidence").valueAsNumber;
   setConfig(await json("/config","PUT",next)); notice("설정을 저장했습니다.");
 });
 form("advanced",async () => {
@@ -195,6 +206,7 @@ $("label-list").addEventListener("change",() => {
   $("enter").value = item?.enter ?? .21; $("exit").value = item?.exit ?? .18;
 });
 $("source").addEventListener("change",sourceFields);
+$("detector").addEventListener("change",detectorFields);
 for (const id of ["start","stop"]) $(id).addEventListener("click",async () => {
   $(id).disabled = true; notice("");
   try {

@@ -10,7 +10,7 @@ from time import monotonic
 import cv2
 
 from .config import EngineConfig, save_config
-from .detection import create_detector
+from .detection import create_detector, draw_detections
 from .metrics import ResourceSampler, Throughput
 from .sources import open_source, prepare_rgb
 from .temporal import TemporalState, describe
@@ -28,7 +28,8 @@ class FrameProcessor:
         self.classifier = Classifier(encoder, config.labels, cache=cache_text)
         if cache_text:
             self.classifier.prepare()
-        self.detector = create_detector(config.detector)
+        self.detector = create_detector(config.detector, device=encoder.device, offline=config.model.offline,
+                                        cpu_fallback=config.model.cpu_fallback)
         self.inference_ms = None
 
     def process(self, rgb, state, sample_time, *, force=False, spatial=False):
@@ -38,10 +39,10 @@ class FrameProcessor:
         if infer or force or spatial:
             start = monotonic()
             features = self.encoder.encode_image(rgb, spatial=spatial)
-            args = {"embedding": features.embedding, "scores": self.classifier.score(features.embedding),
-                    "detections": self.detector.detect(rgb) if self.detector else []}
+            args = {"embedding": features.embedding, "scores": self.classifier.score(features.embedding)}
             self.inference_ms = 1000 * (monotonic() - start)
-        snapshot = state.update(sample_time, pixels, difference, **args)
+        detections = self.detector.detect(rgb) if self.detector else None
+        snapshot = state.update(sample_time, pixels, difference, detections=detections, **args)
         snapshot.update(score_type="cosine_similarity", inference_performed=bool(args),
                         context=describe(snapshot["scene"], self.config))
         if spatial:
@@ -270,17 +271,25 @@ class Engine:
         finally:
             done.set()
 
+    def _publish_preview(self, rgb, detections=None):
+        if not self.config.privacy.preview:
+            return
+        bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
+        if detections:
+            draw_detections(bgr, detections)
+        success, jpeg = cv2.imencode(".jpg", bgr, [cv2.IMWRITE_JPEG_QUALITY, 78])
+        if success:
+            with self.state_lock:
+                if not self.stop_signal.is_set():
+                    self.preview = jpeg.tobytes()
+
     def _offer(self, frames, rgb):
         now = monotonic()
         timestamp = datetime.now(timezone.utc).isoformat()
         with self.state_lock:
             self.frames.captured.append(now)
-        if self.config.privacy.preview:
-            success, jpeg = cv2.imencode(".jpg", cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR),
-                                         [cv2.IMWRITE_JPEG_QUALITY, 78])
-            if success:
-                with self.state_lock:
-                    self.preview = jpeg.tobytes()
+        if self.config.detector.kind == "none":
+            self._publish_preview(rgb)
         item = (rgb, now, timestamp)
         try:
             frames.put_nowait(item)
@@ -316,6 +325,8 @@ class Engine:
                     if self.stop_signal.is_set():
                         break
                     self._record(snapshot, self.config.capture.kind, timestamp, processor.inference_ms)
+                    if processor.detector is not None:
+                        self._publish_preview(rgb, snapshot["objects"])
                     self._enrich(snapshot, rgb)
                 if snapshot["idle"]:
                     idle.set()
@@ -356,6 +367,7 @@ class Engine:
             return {"capturing": active and not self.stop_signal.is_set(), "worker_active": active,
                     "source": self.config.capture.kind if active else None, "capture_backend": self.backend,
                     "model_loaded": encoder is not None, "model": self.config.model.id,
+                    "detector": self.config.detector.kind,
                     "device": encoder.device if encoder else None,
                     "precision": encoder.precision if encoder else None,
                     "fallback_reason": encoder.fallback_reason if encoder else None,

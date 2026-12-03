@@ -113,8 +113,9 @@ class PrivacySettings(Settings):
 
 
 class DetectorSettings(Settings):
-    kind: Literal["none", "hog-person"] = "none"
+    kind: Literal["none", "hog-person", "ssdlite-person"] = "none"
     min_weight: float = Field(.6, ge=0, le=10)
+    min_confidence: float = Field(.4, gt=0, le=1)
 
 
 class EngineConfig(Settings):

@@ -25,6 +25,8 @@ Copy-Item config.example.json config.local.json
 
 기본은 단일 모니터 전체입니다. 모니터를 선택하거나 -1로 가상 데스크톱 전체를 캡처할 수 있습니다. Windows 개별 모니터의 auto 백엔드는 DXGI 초기화를 먼저 시도합니다. 웹캠은 카메라 인덱스를, 동영상은 로컬 파일 경로를 지정합니다. 고급 설정의 capture.roi와 privacy.masks는 리사이즈 전 원본 픽셀 좌표이며, ROI는 입력 경계 안에 있어야 합니다.
 
+영상 위에 사람 위치를 표시하려면 **모델과 캡처 → 사람 박스 → SSDLite**를 선택합니다. 검출된 사람마다 미리보기 이미지에 테두리와 검출 점수가 표시됩니다. 처음 켜면 Torchvision의 약 13.4MB 가중치를 로컬 캐시에 받습니다. 미리보기를 끄면 API에서 좌표와 이벤트를 계속 받을 수 있습니다. [Torchvision SSDLite 문서](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.detection.ssdlite320_mobilenet_v3_large.html)
+
 ## 연결 및 검증
 
 ~~~powershell

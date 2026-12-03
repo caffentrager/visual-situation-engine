@@ -16,7 +16,7 @@
 | POST | /analyze?spatial=false | raw JPEG/PNG/WebP. 최대 12 MiB, 24 MP. 분석 결과 반환 |
 | POST | /capture/start | 현재 설정으로 백그라운드 캡처 시작. 202 응답 후 /status 확인 |
 | POST | /capture/stop | 중지 신호 전송 및 미리보기 제거. worker_active로 종료 진행 확인 |
-| GET | /preview.jpg | 캡처 중이며 미리보기가 켜져 있을 때 마지막 마스킹 JPEG |
+| GET | /preview.jpg | 마지막 마스킹 JPEG. 검출기를 켜면 그 프레임의 사람 박스와 점수를 함께 표시 |
 
 영상을 캡처 중이거나 다른 분석과 충돌하는 쓰기 요청은 409를 반환할 수 있습니다. PUT의 디스크 쓰기는 서버가 실행 중인 설정 파일을 대상으로 합니다. 동시에 서로 다른 영상을 추적할 때는 독립 서버를 사용하세요. /analyze의 spatial=true는 패치 격자 형태 [H,W,D]를 덧붙입니다. Python TipsEncoder의 encode_image(..., spatial=True)에서 실제 특징 벡터를 얻을 수 있습니다.
 
@@ -25,7 +25,7 @@ curl -H 'Content-Type: image/png' --data-binary @sample.png \
   'http://127.0.0.1:8765/analyze?spatial=true'
 ~~~
 
-스냅샷의 similarity와 점수 항목은 score_type이 cosine_similarity이며 범위는 −1~1입니다. 장면의 similarity는 평활화한 값입니다. scores의 similarity는 현재 원시 점수, smoothed_similarity는 이동평균입니다. image_distance는 새 추론의 이전 임베딩과의 거리(1 − cosine)이며 해당 프레임에서 비교가 없으면 null입니다. timestamp는 UTC ISO-8601이고 duration_seconds는 초입니다. 객체 검출 bbox_xyxy는 마스킹 및 ROI 후 분석 프레임 기준의 정규화 좌표입니다. OpenCV HOG 검출의 score_type은 svm_margin입니다.
+스냅샷의 similarity와 점수 항목은 score_type이 cosine_similarity이며 범위는 −1~1입니다. 장면의 similarity는 평활화한 값입니다. scores의 similarity는 현재 원시 점수, smoothed_similarity는 이동평균입니다. image_distance는 새 추론의 이전 임베딩과의 거리(1 − cosine)이며 해당 프레임에서 비교가 없으면 null입니다. timestamp는 UTC ISO-8601이고 duration_seconds는 초입니다. objects의 bbox_xyxy는 마스킹 및 ROI 후 분석 프레임 기준의 정규화 좌표입니다. SSDLite의 score_type은 detector_confidence, OpenCV HOG의 score_type은 svm_margin입니다. SSDLite의 검출 기준은 detector.min_confidence로 지정합니다.
 
 ~~~json
 {

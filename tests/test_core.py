@@ -3,6 +3,7 @@ from io import BytesIO
 import os
 import sys
 from time import monotonic, sleep
+from types import SimpleNamespace
 
 import cv2
 
@@ -201,6 +202,57 @@ def test_capture_api_masks_and_stops(config):
         assert np.asarray(Image.open(BytesIO(response.content))).max() == 0
         assert not client.post("/capture/stop").json()["capturing"]
         assert client.get("/preview.jpg").status_code == 404
+
+
+def test_object_events_continue_when_semantic_inference_is_skipped(config, monkeypatch):
+    config.temporal.debounce_seconds = 0.
+    detection = {"label": "person", "score": .9, "bbox_xyxy": [.2, .2, .8, .8]}
+    observations = iter(([], [detection], []))
+    monkeypatch.setattr("visual_situation.engine.create_detector",
+                        lambda *_args, **_kwargs: SimpleNamespace(detect=lambda _rgb: next(observations)))
+    processor = FrameProcessor(config, FakeEncoder(config.model))
+    state = TemporalState(config)
+
+    assert processor.process(frame(0), state, 1.)["inference_performed"]
+    entered = processor.process(frame(0), state, 1.1)
+    assert not entered["inference_performed"]
+    assert entered["objects"] == [detection]
+    assert entered["events"][0]["type"] == "OBJECT_DETECTED"
+    left = processor.process(frame(0), state, 1.2)
+    assert not left["objects"]
+    assert left["events"][0]["type"] == "OBJECT_DISAPPEARED"
+
+
+def test_capture_preview_draws_boxes_on_the_detected_frame(config, monkeypatch):
+    @contextmanager
+    def source(_settings):
+        values = iter([35, 145] * 100)
+        yield lambda: frame(next(values)), "fixture", None
+
+    def detect(rgb):
+        left = .15 if rgb[0, 0, 0] == 35 else .65
+        return [{"label": "person", "score": .9, "bbox_xyxy": [left, .2, left + .18, .85]}]
+
+    config.detector.kind = "ssdlite-person"
+    monkeypatch.setattr("visual_situation.engine.create_detector",
+                        lambda *_args, **_kwargs: SimpleNamespace(detect=detect))
+    engine = Engine(config, encoder_factory=FakeEncoder, source_factory=source)
+    with TestClient(create_app(engine=engine), base_url="http://127.0.0.1") as client:
+        assert client.post("/capture/start").status_code == 202
+        levels = set()
+        expires = monotonic() + 3
+        while len(levels) < 2 and monotonic() < expires:
+            response = client.get("/preview.jpg")
+            if response.status_code == 200:
+                rgb = np.asarray(Image.open(BytesIO(response.content))).astype(int)
+                dark = rgb[-1, 0, 0] < 90
+                levels.add(dark)
+                x = 15 if dark else 64
+                other = 64 if dark else 15
+                assert rgb[45, x, 1] - rgb[45, x, 0] > 60
+                assert abs(rgb[45, other, 1] - rgb[45, other, 0]) < 12
+            sleep(.03)
+        assert len(levels) == 2
 
 
 def test_local_default_rejects_untrusted_host(config):

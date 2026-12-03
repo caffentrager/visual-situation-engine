@@ -33,5 +33,5 @@
     "custom": [{"label": "coding", "name": "coding_session", "min_seconds": 30}]
   },
   "privacy": {"preview": true, "masks": []},
-  "detector": {"kind": "none", "min_weight": 0.6}
+  "detector": {"kind": "none", "min_weight": 0.6, "min_confidence": 0.4}
 }

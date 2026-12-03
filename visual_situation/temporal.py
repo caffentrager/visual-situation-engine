@@ -58,7 +58,7 @@ class TemporalState:
         waiting_for_confirmation = any(
             state.candidate_since is not None
             and now - state.candidate_since >= self.settings.debounce_seconds
-            for group in (self.labels_state, self.objects) for state in group.values()
+            for state in self.labels_state.values()
         )
         infer = (not self.settings.change_gate or self.settling_samples > 0 or waiting_for_confirmation
                  or now - self.last_inference >= self.settings.max_inference_interval)
@@ -101,7 +101,6 @@ class TemporalState:
                 distance = 1 - cosine(embedding, self.previous_embedding)
             self.previous_embedding = embedding
             self.raw_scores = scores
-            self.detections = detections
             for name, score in scores.items():
                 state = self.labels_state[name]
                 spec = self.labels[name]
@@ -120,6 +119,8 @@ class TemporalState:
                         self.custom_emitted.difference_update(
                             rule.name for rule in self.settings.custom if rule.label == name)
 
+        if detections is not None:
+            self.detections = detections
             detected = {item["label"]: item for item in detections}
             for name in self.objects.keys() | detected.keys():
                 state = self.objects.setdefault(name, Presence())

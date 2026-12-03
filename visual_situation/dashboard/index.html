@@ -49,6 +49,10 @@
           <label>입력 FPS<input id="input-fps" type="number" min=".2" max="60" step=".1" required></label>
         </div>
         <label id="video-field" hidden>로컬 동영상 경로<input id="video"></label>
+        <div class="fields">
+          <label>사람 박스<select id="detector"><option value="none">끔</option><option value="ssdlite-person">SSDLite</option><option value="hog-person">HOG</option></select></label>
+          <label id="detector-confidence-field" hidden>검출 기준<input id="detector-confidence" type="number" min="0" max="1" step="any" value=".4" required></label>
+        </div>
         <label class="check"><input id="preview-enabled" type="checkbox"> 미리보기 활성화</label>
         <button disabled>설정 저장</button>
       </form>
