@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Situation Engine</title>
+<link rel="stylesheet" href="/dashboard/style.css">
+<script defer src="/dashboard/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true"></span><div><h1>Visual Situation Engine</h1><small id="runtime">TIPSv2</small></div></div>
+  <div class="actions"><span id="status">캡처 중지</span><button id="start" disabled>캡처 시작</button><button id="stop" disabled>중지</button></div>
+</header>
+<form id="auth" hidden><label>API 토큰<input id="token" type="password" autocomplete="off" required></label><button>연결</button></form>
+<div id="notice" role="status" hidden></div>
+<main>
+  <div class="workspace">
+    <section>
+      <div class="head"><h2>실시간 미리보기</h2><small id="source-info">대기 중</small></div>
+      <div class="preview"><img id="preview" alt="마스킹이 적용된 실시간 캡처 이미지" hidden><div id="no-preview"><span class="mark" aria-hidden="true"></span>캡처를 시작하면 미리보기가 표시됩니다</div></div>
+      <div class="context"><div><small>현재 상황</small><strong id="scene">—</strong></div><p id="context">프레임 분석 대기 중</p></div>
+    </section>
+    <div class="metrics">
+      <div><small>캡처 / 추론 FPS</small><strong id="fps">—</strong></div>
+      <div><small>추론 지연 / P95</small><strong id="latency">—</strong></div>
+      <div><small>GPU VRAM</small><strong id="vram">—</strong></div>
+      <div><small>GPU 사용률</small><strong id="gpu">—</strong></div>
+    </div>
+    <section>
+      <div class="head"><h2>장면 변화</h2><small>최근 90개 샘플</small></div>
+      <div class="legend"><span>픽셀 변화량</span><span>임베딩 거리</span><span>장면 전환</span></div>
+      <canvas id="graph" role="img" aria-label="시간에 따른 픽셀 변화량과 임베딩 거리"></canvas>
+    </section>
+    <section><div class="head"><h2>이벤트 타임라인</h2><small id="event-count">0개</small></div><ol id="events"><li>발생한 이벤트가 여기에 표시됩니다.</li></ol></section>
+  </div>
+  <aside>
+    <section><div class="head"><h2>상황별 유사도</h2><small>코사인 · −1 ~ 1</small></div><ul id="scores"><li>분석 결과 대기 중</li></ul></section>
+    <section>
+      <div class="head"><h2>모델과 캡처</h2></div>
+      <form id="settings">
+        <label>모델<select id="model"></select></label>
+        <div class="fields">
+          <label>장치<select id="device"><option>auto</option><option>cuda</option><option>cpu</option></select></label>
+          <label>정밀도<select id="precision"><option>auto</option><option>fp32</option><option>fp16</option><option>bf16</option></select></label>
+          <label>모델 해상도<input id="size" type="number" min="112" max="672" step="14" required></label>
+          <label>입력<select id="source"><option value="desktop">데스크톱</option><option value="webcam">웹캠</option><option value="video">동영상</option></select></label>
+          <label id="monitor-field">모니터 (전체 −1)<input id="monitor" type="number" min="-1" required></label>
+          <label id="camera-field" hidden>카메라 번호<input id="camera" type="number" min="0" required></label>
+          <label>입력 FPS<input id="input-fps" type="number" min=".2" max="60" step=".1" required></label>
+        </div>
+        <label id="video-field" hidden>로컬 동영상 경로<input id="video"></label>
+        <label class="check"><input id="preview-enabled" type="checkbox"> 미리보기 활성화</label>
+        <button disabled>설정 저장</button>
+      </form>
+    </section>
+    <section>
+      <div class="head"><h2>감지할 상황</h2></div>
+      <form id="label">
+        <label>등록된 상황<select id="label-list"><option value="">새 상황</option></select></label>
+        <label>라벨<input id="label-name" maxlength="48" placeholder="예: terminal" required></label>
+        <label>프롬프트 · 한 줄에 하나<textarea id="prompts" rows="3" placeholder="A screenshot of a terminal with command output" required></textarea></label>
+        <div class="fields">
+          <label>진입 임계값<input id="enter" type="number" min="-1" max="1" step=".001" value=".21" required></label>
+          <label>이탈 임계값<input id="exit" type="number" min="-1" max="1" step=".001" value=".18" required></label>
+        </div>
+        <button disabled>라벨 저장</button>
+      </form>
+    </section>
+    <section><details><summary>고급 설정 · ROI, 마스크, 이벤트 규칙</summary>
+      <form id="advanced"><label>전체 설정 JSON<textarea id="config-json" rows="12" spellcheck="false" required></textarea></label><button disabled>JSON 적용</button></form>
+    </details></section>
+  </aside>
+</main>
+</body>
+</html>

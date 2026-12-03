@@ -1,0 +1,641 @@
+{
+  "measurement": "measured",
+  "recorded_at_utc": "2026-12-03T01:49:17.270738+00:00",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.13",
+  "torch": "2.10.0+cu128",
+  "model": "google/tipsv2-b14",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3070",
+  "precision": "fp16",
+  "size": 224,
+  "iterations": 40,
+  "manifest": "generated red rectangle / green circle",
+  "config": {
+    "model": {
+      "id": "google/tipsv2-b14",
+      "device": "cuda",
+      "precision": "fp16",
+      "image_size": 224,
+      "cpu_threads": 6,
+      "cpu_fallback": false,
+      "gpu_memory_fraction": null,
+      "offline": true,
+      "inference_mode": false
+    },
+    "capture": {
+      "kind": "desktop",
+      "desktop_backend": "auto",
+      "monitor": 0,
+      "camera": 0,
+      "video_path": null,
+      "fps": 5.0,
+      "idle_fps": 2.0,
+      "adaptive_fps": true,
+      "width": 960,
+      "height": 540,
+      "roi": null
+    },
+    "temporal": {
+      "smoothing_samples": 3,
+      "debounce_seconds": 0.3,
+      "cooldown_seconds": 2.0,
+      "persist_seconds": 10.0,
+      "idle_seconds": 8.0,
+      "pixel_change": 0.018,
+      "scene_distance": 0.24,
+      "max_inference_interval": 2.0,
+      "change_gate": true,
+      "history_size": 200,
+      "custom": []
+    },
+    "privacy": {
+      "preview": true,
+      "masks": []
+    },
+    "detector": {
+      "kind": "none",
+      "min_weight": 0.6
+    },
+    "labels": [
+      {
+        "label": "red",
+        "prompts": [
+          "a big red rectangle on a black background"
+        ],
+        "enter": 0.14,
+        "exit": 0.11,
+        "context": null
+      },
+      {
+        "label": "green",
+        "prompts": [
+          "a green circle on a black background"
+        ],
+        "enter": 0.14,
+        "exit": 0.11,
+        "context": null
+      }
+    ]
+  },
+  "options": {
+    "change_gate": true,
+    "text_cache": true,
+    "inference_mode": false,
+    "match_window_seconds": 1.0
+  },
+  "model_load_ms": 5792.833999999857,
+  "first_image_inference_with_patches_ms": 316.61179999900924,
+  "text_prepare_ms": 90.6448999994609,
+  "steady_image_and_classification_ms": {
+    "mean": 17.190302499784593,
+    "p50": 14.767200000278535,
+    "p95": 30.97154999995832,
+    "p99": 50.807697000836924,
+    "max": 52.85040000126173
+  },
+  "sustained_serial_fps": 58.172332919245065,
+  "fastest_sample_equivalent_fps": 101.1777085299282,
+  "torch_peak_vram_reserved_bytes": 436207616,
+  "torch_peak_vram_allocated_bytes": 424409600,
+  "hardware_baseline": {
+    "process_ram_bytes": 78548992,
+    "system_ram_bytes": 14992265216,
+    "process_cpu_percent": 66.5,
+    "system_cpu_percent": 47.2,
+    "gpu_utilization_percent": 17,
+    "gpu_vram_used_bytes": 1870102528,
+    "gpu_vram_total_bytes": 8589934592
+  },
+  "resources": {
+    "process_ram_bytes": {
+      "mean": 888794895.0588236,
+      "p50": 616136704.0,
+      "p95": 1911055155.2,
+      "p99": 1916204359.68,
+      "max": 1916338176.0
+    },
+    "system_ram_bytes": {
+      "mean": 15871331870.117647,
+      "p50": 15625525248.0,
+      "p95": 16906034995.2,
+      "p99": 16928133365.76,
+      "max": 16929239040.0
+    },
+    "process_cpu_percent": {
+      "mean": 241.36470588235292,
+      "p50": 100.1,
+      "p95": 743.4599999999998,
+      "p99": 825.565,
+      "max": 838.6
+    },
+    "system_cpu_percent": {
+      "mean": 44.40294117647059,
+      "p50": 25.7,
+      "p95": 100.0,
+      "p99": 100.0,
+      "max": 100.0
+    },
+    "gpu_utilization_percent": {
+      "mean": 29.08823529411765,
+      "p50": 31.5,
+      "p95": 47.0,
+      "p99": 55.71000000000002,
+      "max": 60.0
+    },
+    "gpu_vram_used_bytes": {
+      "mean": 2007468634.3529413,
+      "p50": 1869512704.0,
+      "p95": 2493964288.0,
+      "p99": 2493964288.0,
+      "max": 2493964288.0
+    },
+    "gpu_vram_total_bytes": {
+      "mean": 8589934592.0,
+      "p50": 8589934592.0,
+      "p95": 8589934592.0,
+      "p99": 8589934592.0,
+      "max": 8589934592.0
+    }
+  },
+  "temporal": {
+    "frames": 32,
+    "inference_calls": 12,
+    "inference_ms": {
+      "mean": 14.333333333221768,
+      "p50": 15.99999999962165,
+      "p95": 16.000000000440195,
+      "p99": 16.00000000124055,
+      "max": 16.00000000144064
+    },
+    "pipeline_frame_ms": {
+      "mean": 5.206087500084777,
+      "p50": 0.30744999912712956,
+      "p95": 15.185735000341083,
+      "p99": 16.67758400040839,
+      "max": 17.30180000049586
+    },
+    "top1_accuracy": 1.0,
+    "active_label_accuracy": 0.8125,
+    "scene_change": {
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 1,
+      "accuracy": 0.96875,
+      "precision": 1.0,
+      "recall": 0.6666666666666666
+    },
+    "event_matches": 4,
+    "expected_events": 7,
+    "event_detection_delay_ms": {
+      "mean": 363.46932499973263,
+      "p50": 411.27549999910104,
+      "p95": 413.6121500000627,
+      "p99": 413.94203000019843,
+      "max": 414.02450000023236
+    },
+    "samples": [
+      {
+        "seconds": 0.0,
+        "expected_label": "red",
+        "top_label": "red",
+        "active_label": null,
+        "scores": {
+          "red": 0.23952172696590424,
+          "green": 0.12817144393920898
+        },
+        "inference_ms": 15.99999999962165,
+        "frame_ms": 15.288200000213692,
+        "events": []
+      },
+      {
+        "seconds": 0.2,
+        "expected_label": "red",
+        "top_label": "red",
+        "active_label": null,
+        "scores": {
+          "red": 0.23952172696590424,
+          "green": 0.12817144393920898
+        },
+        "inference_ms": 15.99999999962165,
+        "frame_ms": 13.160800001060124,
+        "events": []
+      },
+      {
+        "seconds": 0.4,
+        "expected_label": "red",
+        "top_label": "red",
+        "active_label": "red",
+        "scores": {
+          "red": 0.23952172696590424,
+          "green": 0.12817144393920898
+        },
+        "inference_ms": 14.999999999417923,
+        "frame_ms": 14.024500000232365,
+        "events": [
+          {
+            "type": "CONTEXT_ENTERED",
+            "label": "red"
+          }
+        ]
+      },
+      {
+        "seconds": 0.6,
+        "expected_label": "red",
+        "top_label": "red",
+        "active_label": "red",
+        "scores": {
+          "red": 0.23952172696590424,
+          "green": 0.12817144393920898
+        },
+        "inference_ms": null,
+        "frame_ms": 0.3417999996599974,
+        "events": []
+      },
+      {
+        "seconds": 0.8,
+        "expected_label": "red",
+        "top_label": "red",
+        "active_label": "red",
+        "scores": {
+          "red": 0.23952172696590424,
+          "green": 0.12817144393920898
+        },
+        "inference_ms": null,
+        "frame_ms": 0.32360000113840215,
+        "events": []
+      },
+      {
+        "seconds": 1.0,
+        "expected_label": "red",
+        "top_label": "red",
+        "active_label": "red",
+        "scores": {
+          "red": 0.23952172696590424,
+          "green": 0.12817144393920898
+        },
+        "inference_ms": null,
+        "frame_ms": 0.29799999902024865,
+        "events": []
+      },
+      {
+        "seconds": 1.2,
+        "expected_label": "red",
+        "top_label": "red",
+        "active_label": "red",
+        "scores": {
+          "red": 0.23952172696590424,
+          "green": 0.12817144393920898
+        },
+        "inference_ms": null,
+        "frame_ms": 0.2932999996119179,
+        "events": []
+      },
+      {
+        "seconds": 1.4,
+        "expected_label": "red",
+        "top_label": "red",
+        "active_label": "red",
+        "scores": {
+          "red": 0.23952172696590424,
+          "green": 0.12817144393920898
+        },
+        "inference_ms": null,
+        "frame_ms": 0.2643999996507773,
+        "events": []
+      },
+      {
+        "seconds": 1.6,
+        "expected_label": "green",
+        "top_label": "green",
+        "active_label": "red",
+        "scores": {
+          "red": 0.14400577545166016,
+          "green": 0.20054402947425842
+        },
+        "inference_ms": 16.00000000144064,
+        "frame_ms": 15.101900000445312,
+        "events": []
+      },
+      {
+        "seconds": 1.8,
+        "expected_label": "green",
+        "top_label": "green",
+        "active_label": "red",
+        "scores": {
+          "red": 0.14400577545166016,
+          "green": 0.20054402947425842
+        },
+        "inference_ms": 14.999999999417923,
+        "frame_ms": 11.735800000678864,
+        "events": []
+      },
+      {
+        "seconds": 2.0,
+        "expected_label": "green",
+        "top_label": "green",
+        "active_label": "green",
+        "scores": {
+          "red": 0.14400577545166016,
+          "green": 0.20054402947425842
+        },
+        "inference_ms": 15.99999999962165,
+        "frame_ms": 11.275499999101157,
+        "events": [
+          {
+            "type": "CONTEXT_ENTERED",
+            "label": "green"
+          },
+          {
+            "type": "SCENE_CHANGED",
+            "previous_label": "red",
+            "distance": 0.0,
+            "reason": "active_label_changed",
+            "label": "green"
+          }
+        ]
+      },
+      {
+        "seconds": 2.2,
+        "expected_label": "green",
+        "top_label": "green",
+        "active_label": "green",
+        "scores": {
+          "red": 0.14400577545166016,
+          "green": 0.20054402947425842
+        },
+        "inference_ms": null,
+        "frame_ms": 0.31970000054570846,
+        "events": []
+      },
+      {
+        "seconds": 2.4,
+        "expected_label": "green",
+        "top_label": "green",
+        "active_label": "green",
+        "scores": {
+          "red": 0.14400577545166016,
+          "green": 0.20054402947425842
+        },
+        "inference_ms": null,
+        "frame_ms": 0.23739999960525893,
+        "events": []
+      },
+      {
+        "seconds": 2.6,
+        "expected_label": "green",
+        "top_label": "green",
+        "active_label": "green",
+        "scores": {
+          "red": 0.14400577545166016,
+          "green": 0.20054402947425842
+        },
+        "inference_ms": null,
+        "frame_ms": 0.27770000087912194,
+        "events": []
+      },
+      {
+        "seconds": 2.8,
+        "expected_label": "green",
+        "top_label": "green",
+        "active_label": "green",
+        "scores": {
+          "red": 0.14400577545166016,
+          "green": 0.20054402947425842
+        },
+        "inference_ms": null,
+        "frame_ms": 0.27210000007471535,
+        "events": []
+      },
+      {
+        "seconds": 3.0,
+        "expected_label": "green",
+        "top_label": "green",
+        "active_label": "green",
+        "scores": {
+          "red": 0.14400577545166016,
+          "green": 0.20054402947425842
+        },
+        "inference_ms": null,
+        "frame_ms": 0.2672000009624753,
+        "events": []
+      },
+      {
+        "seconds": 3.2,
+        "expected_label": "red",
+        "top_label": "red",
+        "active_label": "green",
+        "scores": {
+          "red": 0.23952172696590424,
+          "green": 0.12817144393920898
+        },
+        "inference_ms": 0.0,
+        "frame_ms": 11.827199999970617,
+        "events": []
+      },
+      {
+        "seconds": 3.4,
+        "expected_label": "red",
+        "top_label": "red",
+        "active_label": "red",
+        "scores": {
+          "red": 0.23952172696590424,
+          "green": 0.12817144393920898
+        },
+        "inference_ms": 15.99999999962165,
+        "frame_ms": 13.182900000174413,
+        "events": []
+      },
+      {
+        "seconds": 3.6,
+        "expected_label": "red",
+        "top_label": "red",
+        "active_label": "red",
+        "scores": {
+          "red": 0.23952172696590424,
+          "green": 0.12817144393920898
+        },
+        "inference_ms": 15.000000001236913,
+        "frame_ms": 13.132199999745353,
+        "events": []
+      },
+      {
+        "seconds": 3.8,
+        "expected_label": "red",
+        "top_label": "red",
+        "active_label": "red",
+        "scores": {
+          "red": 0.23952172696590424,
+          "green": 0.12817144393920898
+        },
+        "inference_ms": null,
+        "frame_ms": 0.2744000012171455,
+        "events": []
+      },
+      {
+        "seconds": 4.0,
+        "expected_label": "red",
+        "top_label": "red",
+        "active_label": "red",
+        "scores": {
+          "red": 0.23952172696590424,
+          "green": 0.12817144393920898
+        },
+        "inference_ms": null,
+        "frame_ms": 0.31689999923401047,
+        "events": []
+      },
+      {
+        "seconds": 4.2,
+        "expected_label": "red",
+        "top_label": "red",
+        "active_label": "red",
+        "scores": {
+          "red": 0.23952172696590424,
+          "green": 0.12817144393920898
+        },
+        "inference_ms": null,
+        "frame_ms": 0.2780999984679511,
+        "events": []
+      },
+      {
+        "seconds": 4.4,
+        "expected_label": "red",
+        "top_label": "red",
+        "active_label": "red",
+        "scores": {
+          "red": 0.23952172696590424,
+          "green": 0.12817144393920898
+        },
+        "inference_ms": null,
+        "frame_ms": 0.2729999996518018,
+        "events": []
+      },
+      {
+        "seconds": 4.6,
+        "expected_label": "red",
+        "top_label": "red",
+        "active_label": "red",
+        "scores": {
+          "red": 0.23952172696590424,
+          "green": 0.12817144393920898
+        },
+        "inference_ms": null,
+        "frame_ms": 0.26450000041222665,
+        "events": []
+      },
+      {
+        "seconds": 4.8,
+        "expected_label": "green",
+        "top_label": "green",
+        "active_label": "red",
+        "scores": {
+          "red": 0.14400577545166016,
+          "green": 0.20054402947425842
+        },
+        "inference_ms": 15.99999999962165,
+        "frame_ms": 11.991299999863259,
+        "events": []
+      },
+      {
+        "seconds": 5.0,
+        "expected_label": "green",
+        "top_label": "green",
+        "active_label": "green",
+        "scores": {
+          "red": 0.14400577545166016,
+          "green": 0.20054402947425842
+        },
+        "inference_ms": 15.99999999962165,
+        "frame_ms": 17.30180000049586,
+        "events": [
+          {
+            "type": "SCENE_CHANGED",
+            "previous_label": "red",
+            "distance": 0.0,
+            "reason": "active_label_changed",
+            "label": "green"
+          }
+        ]
+      },
+      {
+        "seconds": 5.2,
+        "expected_label": "green",
+        "top_label": "green",
+        "active_label": "green",
+        "scores": {
+          "red": 0.14400577545166016,
+          "green": 0.20054402947425842
+        },
+        "inference_ms": 14.999999999417923,
+        "frame_ms": 12.942800000018906,
+        "events": []
+      },
+      {
+        "seconds": 5.4,
+        "expected_label": "green",
+        "top_label": "green",
+        "active_label": "green",
+        "scores": {
+          "red": 0.14400577545166016,
+          "green": 0.20054402947425842
+        },
+        "inference_ms": null,
+        "frame_ms": 0.26169999910052866,
+        "events": []
+      },
+      {
+        "seconds": 5.6,
+        "expected_label": "green",
+        "top_label": "green",
+        "active_label": "green",
+        "scores": {
+          "red": 0.14400577545166016,
+          "green": 0.20054402947425842
+        },
+        "inference_ms": null,
+        "frame_ms": 0.27630000113276765,
+        "events": []
+      },
+      {
+        "seconds": 5.8,
+        "expected_label": "green",
+        "top_label": "green",
+        "active_label": "green",
+        "scores": {
+          "red": 0.14400577545166016,
+          "green": 0.20054402947425842
+        },
+        "inference_ms": null,
+        "frame_ms": 0.26079999952344224,
+        "events": []
+      },
+      {
+        "seconds": 6.0,
+        "expected_label": "green",
+        "top_label": "green",
+        "active_label": "green",
+        "scores": {
+          "red": 0.14400577545166016,
+          "green": 0.20054402947425842
+        },
+        "inference_ms": null,
+        "frame_ms": 0.2640000002429588,
+        "events": []
+      },
+      {
+        "seconds": 6.2,
+        "expected_label": "green",
+        "top_label": "green",
+        "active_label": "green",
+        "scores": {
+          "red": 0.14400577545166016,
+          "green": 0.20054402947425842
+        },
+        "inference_ms": null,
+        "frame_ms": 0.26500000058149453,
+        "events": []
+      }
+    ]
+  }
+}

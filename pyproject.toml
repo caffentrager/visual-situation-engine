@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visual-situation-engine"
+version = "0.1.0"
+description = "Local, real-time visual situation recognition with Google TIPSv2"
+requires-python = ">=3.12,<3.15"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+  "fastapi>=0.115,<1",
+  "pydantic>=2,<3",
+  "uvicorn[standard]>=0.34,<1",
+  "numpy>=1.26,<3",
+  "opencv-python-headless>=4.11,<5",
+  "pillow>=11,<14",
+  "mss>=10,<12",
+  "psutil>=6,<9",
+  "nvidia-ml-py>=12",
+  "dxcam>=0.3,<0.4; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+model = [
+  "torch>=2.8,<3",
+  "torchvision>=0.23,<1",
+  "transformers==5.24.0",
+  "sentencepiece>=0.2",
+  "protobuf>=5",
+]
+test = ["pytest>=8,<10", "httpx>=0.28,<1", "websockets>=14"]
+export = ["onnx>=1.20,<2", "onnxscript>=0.6,<1", "onnxruntime>=1.25,<2"]
+
+[project.scripts]
+visual-situation = "visual_situation.__main__:main"
+
+[tool.setuptools.package-data]
+visual_situation = ["dashboard/*"]
+
+[tool.setuptools.packages.find]
+include = ["visual_situation", "visual_situation.dashboard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

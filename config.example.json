@@ -1,0 +1,37 @@
+{
+  "model": {
+    "id": "google/tipsv2-b14",
+    "device": "auto",
+    "precision": "auto",
+    "image_size": 224,
+    "cpu_threads": 6,
+    "cpu_fallback": true,
+    "gpu_memory_fraction": null,
+    "offline": false
+  },
+  "capture": {
+    "kind": "desktop",
+    "desktop_backend": "auto",
+    "monitor": 0,
+    "fps": 5,
+    "idle_fps": 2,
+    "adaptive_fps": true,
+    "width": 960,
+    "height": 540,
+    "roi": null
+  },
+  "temporal": {
+    "smoothing_samples": 3,
+    "debounce_seconds": 0.3,
+    "cooldown_seconds": 2,
+    "persist_seconds": 10,
+    "idle_seconds": 8,
+    "pixel_change": 0.018,
+    "scene_distance": 0.24,
+    "max_inference_interval": 2,
+    "change_gate": true,
+    "custom": [{"label": "coding", "name": "coding_session", "min_seconds": 30}]
+  },
+  "privacy": {"preview": true, "masks": []},
+  "detector": {"kind": "none", "min_weight": 0.6}
+}

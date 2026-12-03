@@ -1,0 +1,32 @@
+{
+  "measurement": "measured",
+  "tower": "text",
+  "image_size": 224,
+  "input_shapes": {
+    "input_ids": [
+      2,
+      3
+    ],
+    "attention_mask": [
+      2,
+      3
+    ]
+  },
+  "output_shape": [
+    2,
+    768
+  ],
+  "provider": "CPUExecutionProvider",
+  "max_abs_error": 1.7881393432617188e-07,
+  "min_cosine": 0.9999997615814209,
+  "onnxruntime": "1.32.0",
+  "torch": "2.10.0+cu128",
+  "ort_cpu_ms": {
+    "p50": 12.915699999211938,
+    "p95": 17.336459999933133
+  },
+  "torch_cpu_ms": {
+    "p50": 23.518699999840464,
+    "p95": 37.511440001071584
+  }
+}
